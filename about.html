@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f3f3f3;
+}
+
+/* NAVBAR */
+nav{
+background:#131921;
+color:white;
+display:flex;
+align-items:center;
+gap:20px;
+padding:12px 25px;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo img{
+height:40px;
+width:40px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.location{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.location-text small{
+display:block;
+color:#ccc;
+font-size:12px;
+}
+
+/* SEARCH */
+.search-bar{
+flex:1;
+display:flex;
+height:40px;
+border-radius:5px;
+overflow:hidden;
+}
+
+.search-bar select{
+border:none;
+padding:5px;
+background:#e6e6e6;
+}
+
+.search-bar input{
+flex:1;
+border:none;
+padding:10px;
+outline:none;
+}
+
+.search-bar button{
+border:none;
+padding:0 15px;
+background:#febd69;
+cursor:pointer;
+}
+
+.nav-right{
+display:flex;
+gap:25px;
+align-items:center;
+}
+
+.cart-box{
+display:flex;
+align-items:center;
+gap:8px;
+cursor:pointer;
+}
+
+#cart-count{
+background:red;
+padding:3px 8px;
+border-radius:50%;
+font-size:12px;
+}
+
+/* HERO */
+.about-hero{
+background:linear-gradient(90deg,#131921,#232f3e);
+color:white;
+text-align:center;
+padding:100px 20px;
+}
+
+.about-hero h1{
+font-size:48px;
+margin-bottom:15px;
+}
+
+.about-hero p{
+font-size:18px;
+max-width:750px;
+margin:auto;
+line-height:1.8;
+}
+
+/* MAIN */
+.main-container{
+width:85%;
+max-width:1200px;
+margin:auto;
+padding:80px 0;
+}
+
+.section{
+margin-bottom:90px;
+}
+
+.section h2{
+font-size:34px;
+margin-bottom:20px;
+color:#232f3e;
+}
+
+.section p{
+line-height:1.9;
+color:#444;
+text-align:justify;
+margin-bottom:15px;
+}
+
+/* SPLIT */
+.split{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:50px;
+align-items:center;
+}
+
+@media(max-width:900px){
+.split{grid-template-columns:1fr;}
+}
+
+/* IMAGE FIX (IMPORTANT PART) */
+.about-image{
+width:100%;
+max-width:500px;     /* image control */
+height:320px;        /* fixed height */
+object-fit:cover;    /* prevent stretching */
+border-radius:12px;
+box-shadow:0 6px 18px rgba(0,0,0,0.15);
+margin:auto;
+display:block;
+}
+
+/* Mobile image size */
+@media(max-width:900px){
+.about-image{
+max-width:100%;
+height:260px;
+}
+}
+
+/* CARDS */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+margin-top:30px;
+}
+
+.card{
+background:white;
+padding:35px;
+border-radius:12px;
+border:1px solid #ddd;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card p{
+text-align:justify;
+}
+
+/* MISSION BOX */
+.mission{
+background:white;
+padding:45px;
+border-radius:12px;
+box-shadow:0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* FOOTER */
+.footer{
+background:#131921;
+color:white;
+}
+
+.footer-top{
+background:#232f3e;
+text-align:center;
+padding:15px;
+cursor:pointer;
+}
+
+.footer-content{
+display:flex;
+justify-content:space-around;
+padding:40px 20px;
+flex-wrap:wrap;
+}
+
+.footer-section{
+min-width:200px;
+}
+
+.footer-section a{
+display:block;
+color:#ddd;
+text-decoration:none;
+margin:8px 0;
+}
+
+.footer-bottom{
+background:black;
+text-align:center;
+padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+<div class="logo">
+<img src="logo.jpg">
+</div>
+
+<div class="location">
+<i class="fas fa-map-marker-alt"></i>
+<div class="location-text">
+<small>Deliver to</small>
+India
+</div>
+</div>
+
+<div class="search-bar">
+<select>
+<option>All</option>
+<option>Books</option>
+<option>Electronics</option>
+<option>Clothes</option>
+</select>
+<input type="text" placeholder="Search here...">
+<button><i class="fas fa-search"></i></button>
+</div>
+
+<div class="nav-right">
+<div><small>Hello, Sign in</small><br>Account</div>
+<div><small>Returns</small><br>Orders</div>
+<div class="cart-box">
+<i class="fas fa-shopping-cart"></i>
+Cart <span id="cart-count">0</span>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="about-hero">
+<h1>About Our Company</h1>
+<p>
+We are committed to delivering exceptional products, seamless digital experiences,
+and world-class customer service. Our platform combines innovation, technology,
+and trust to create a reliable online shopping destination for customers worldwide.
+</p>
+</section>
+
+<div class="main-container">
+
+<!-- WHO WE ARE -->
+<div class="section split">
+<div>
+<h2>Who We Are</h2>
+
+<p>
+We are a customer-focused organization dedicated to transforming the online shopping experience
+through innovation, technology, and service excellence. Our platform provides customers with
+high-quality products, secure transactions, and fast delivery services designed to simplify
+everyday life.
+</p>
+
+<p>
+Our company operates with a strong commitment to transparency, reliability, and continuous
+improvement. We invest in advanced technologies, efficient logistics systems, and intelligent
+platform solutions to ensure that every customer enjoys a seamless and personalized experience.
+</p>
+
+<p>
+We believe in building long-term relationships with customers by providing consistent quality,
+trusted services, and exceptional support. Our goal is to create a marketplace that is accessible,
+efficient, and beneficial for everyone.
+</p>
+</div>
+
+<img src="logo.jpg" class="about-image">
+</div>
+
+<!-- MISSION -->
+<div class="section">
+<h2>Our Mission</h2>
+
+<div class="mission">
+<p>
+Our mission is to become the most customer-centric company by providing a wide range of
+high-quality products at competitive prices while maintaining the highest standards of
+service excellence. We strive to simplify digital commerce by delivering innovative solutions
+that enhance convenience and accessibility.
+</p>
+
+<p>
+We aim to continuously improve our services by listening to customer feedback, adopting new
+technologies, and enhancing operational efficiency. Through dedication, integrity, and innovation,
+we work to create long-term value for our customers and partners.
+</p>
+</div>
+</div>
+
+<!-- WHAT WE OFFER -->
+<div class="section">
+<h2>What We Offer</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Wide Product Selection</h3>
+<p>
+Our platform offers thousands of products across multiple categories, ensuring customers always
+find what they need. We focus on quality assurance, product authenticity, and competitive pricing.
+</p>
+</div>
+
+<div class="card">
+<h3>Fast & Reliable Delivery</h3>
+<p>
+We use advanced logistics and supply chain management systems to ensure quick and reliable
+delivery services that meet customer expectations.
+</p>
+</div>
+
+<div class="card">
+<h3>Secure Shopping Experience</h3>
+<p>
+We implement industry-standard security technologies to protect customer data, privacy,
+and transactions, ensuring a safe and trusted shopping environment.
+</p>
+</div>
+
+<div class="card">
+<h3>Customer Support</h3>
+<p>
+Our dedicated support team provides professional assistance and guidance to ensure a smooth
+and satisfying customer experience at every stage.
+</p>
+</div>
+
+</div>
+</div>
+
+<!-- OUR STORY -->
+<div class="section split">
+
+<img src="logo.jpg" class="about-image">
+
+<div>
+<h2>Our Story</h2>
+
+<p>
+Our journey began with a simple vision — to provide customers with convenient access to
+quality products through a reliable digital platform. Over time, we expanded our services,
+enhanced our technology infrastructure, and built a trusted online marketplace.
+</p>
+
+<p>
+Today, we continue to grow by embracing innovation, improving customer experiences, and
+expanding our global presence. Our story reflects our commitment to excellence, integrity,
+and continuous development in the digital commerce industry.
+</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+<div class="footer-top">Back to top</div>
+
+<div class="footer-content">
+<div class="footer-section">
+<h3>Get to Know Us</h3>
+<a href="about.html">About Us</a>
+<a href="careers.html">Careers</a>
+<a href="services.html">Services</a>
+</div>
+
+<div class="footer-section">
+<h3>Connect</h3>
+<a href="#">Facebook</a>
+<a href="https://www.instagram.com/mokshhsodhi?igsh=eXVudHJuaDZ3eTRi">Instagram</a>
+<a href="#">Twitter</a>
+</div>
+
+<div class="footer-section">
+<h3>Help</h3>
+<a href="#">Your Account</a>
+<a href="#">Returns</a>
+<a href="#">Support</a>
+</div>
+</div>
+
+<div class="footer-bottom">
+© 2026 Your Website Name
+</div>
+
+</footer>
+<script>
+
+/* GLOBAL VARIABLES */
+let cart = 0;
+let totalAmount = 0;
+
+/* LOAD DATA AFTER PAGE LOAD */
+document.addEventListener("DOMContentLoaded", () => {
+
+cart = Number(localStorage.getItem("cartCount")) || 0;
+totalAmount = Number(localStorage.getItem("totalAmount")) || 0;
+
+updateUI();
+
+});
+
+/* UPDATE UI */
+function updateUI(){
+
+const cartElement = document.getElementById("cart-count");
+if(cartElement){
+cartElement.innerText = cart;
+}
+
+const totalElement = document.getElementById("total-amount");
+if(totalElement){
+totalElement.innerText = totalAmount;
+}
+
+}
+
+/* ADD TO CART WITH PRICE */
+function addToCart(price){
+
+cart++;
+totalAmount += price;
+
+localStorage.setItem("cartCount", cart);
+localStorage.setItem("totalAmount", totalAmount);
+
+updateUI();
+alert("Item added to cart 🛒");
+
+}
+
+/* OPEN CART PAGE */
+function openCart(){
+window.location.href = "cart.html";
+}
+
+/* SCROLL */
+function scrollToTop(){
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+</script>
+
+</body>
+</html>

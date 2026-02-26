@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Services</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* ===== RESET FIRST (IMPORTANT FIX) ===== */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f3f3f3;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+background:#131921;
+color:white;
+display:flex;
+align-items:center;
+gap:20px;
+padding:12px 25px;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo img{
+height:40px;
+width:40px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.location{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.location-text small{
+display:block;
+color:#ccc;
+font-size:12px;
+}
+
+.search-bar{
+flex:1;
+display:flex;
+height:40px;
+border-radius:5px;
+overflow:hidden;
+}
+
+.search-bar select{
+border:none;
+padding:5px;
+background:#e6e6e6;
+}
+
+.search-bar input{
+flex:1;
+border:none;
+padding:10px;
+outline:none;
+}
+
+.search-bar button{
+border:none;
+padding:0 15px;
+background:#febd69;
+cursor:pointer;
+}
+
+.nav-right{
+display:flex;
+gap:25px;
+align-items:center;
+}
+
+.cart-box{
+display:flex;
+align-items:center;
+gap:8px;
+cursor:pointer;
+}
+
+#cart-count{
+background:red;
+padding:3px 8px;
+border-radius:50%;
+font-size:12px;
+}
+
+/* ===== HERO ===== */
+.services-hero{
+background:linear-gradient(90deg,#131921,#232f3e);
+color:white;
+text-align:center;
+padding:100px 20px;
+}
+
+.services-hero h1{
+font-size:50px;
+margin-bottom:15px;
+}
+
+.services-hero p{
+max-width:750px;
+margin:auto;
+font-size:18px;
+line-height:1.8;
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container{
+width:85%;
+max-width:1200px;
+margin:auto;
+padding:80px 0;
+}
+
+.section{
+margin-bottom:100px;
+}
+
+.section h2{
+text-align:center;
+font-size:36px;
+color:#232f3e;
+margin-bottom:20px;
+}
+
+.section p{
+text-align:center;
+max-width:800px;
+margin:auto;
+color:#555;
+line-height:1.8;
+}
+
+/* ===== SERVICES GRID ===== */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.card{
+background:white;
+padding:40px 30px;
+border-radius:12px;
+border:1px solid #ddd;
+text-align:center;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card i{
+font-size:45px;
+color:#febd69;
+margin-bottom:15px;
+}
+
+.card h3{
+margin-bottom:12px;
+}
+
+.card p{
+color:#666;
+line-height:1.7;
+}
+
+/* ===== PROCESS ===== */
+.process{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.step{
+background:white;
+padding:30px;
+border-radius:12px;
+text-align:center;
+border:1px solid #ddd;
+}
+
+.step span{
+background:#131921;
+color:white;
+padding:12px 18px;
+border-radius:50%;
+display:inline-block;
+margin-bottom:15px;
+}
+
+/* ===== PRICING ===== */
+.pricing{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+margin-top:40px;
+}
+
+.price-card{
+background:white;
+padding:40px;
+border-radius:12px;
+text-align:center;
+border:1px solid #ddd;
+transition:.3s;
+}
+
+.price-card:hover{
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.price{
+font-size:40px;
+color:#131921;
+margin:15px 0;
+}
+
+.price-card ul{
+list-style:none;
+margin:20px 0;
+}
+
+.price-card ul li{
+margin:10px 0;
+color:#555;
+}
+
+.price-btn{
+background:#febd69;
+border:none;
+padding:12px 25px;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.price-btn:hover{
+background:#f3a847;
+}
+
+/* ===== CTA ===== */
+.cta{
+background:#232f3e;
+color:white;
+text-align:center;
+padding:80px 20px;
+}
+
+.cta h2{
+font-size:36px;
+margin-bottom:15px;
+}
+
+.cta p{
+max-width:700px;
+margin:auto;
+margin-bottom:25px;
+line-height:1.8;
+}
+
+.cta button{
+background:#febd69;
+border:none;
+padding:15px 35px;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.cta button:hover{
+background:#f3a847;
+}
+
+/* ===== FOOTER ===== */
+.footer{
+background:#131921;
+color:white;
+}
+
+.footer-top{
+background:#232f3e;
+text-align:center;
+padding:15px;
+cursor:pointer;
+}
+
+.footer-content{
+display:flex;
+justify-content:space-around;
+padding:40px 20px;
+flex-wrap:wrap;
+gap:30px;
+}
+
+.footer-section{
+min-width:200px;
+}
+
+.footer-section a{
+display:block;
+color:#ddd;
+text-decoration:none;
+margin:8px 0;
+}
+
+.footer-bottom{
+background:black;
+text-align:center;
+padding:20px;
+}
+
+/* ===== MOBILE FIX ===== */
+@media(max-width:768px){
+nav{
+flex-wrap:wrap;
+}
+.nav-right{
+width:100%;
+justify-content:center;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR (UNCHANGED) -->
+<nav>
+<div class="logo">
+<img src="logo.jpg">
+</div>
+
+<div class="location">
+<i class="fas fa-map-marker-alt"></i>
+<div class="location-text">
+<small>Deliver to</small>
+India
+</div>
+</div>
+
+<div class="search-bar">
+<select>
+<option>All</option>
+<option>Books</option>
+<option>Electronics</option>
+<option>Clothes</option>
+</select>
+<input type="text" placeholder="Search here...">
+<button><i class="fas fa-search"></i></button>
+</div>
+
+<div class="nav-right">
+<div><small>Hello, Sign in</small><br>Account</div>
+<div><small>Returns</small><br>Orders</div>
+<div class="cart-box">
+<i class="fas fa-shopping-cart"></i>
+Cart <span id="cart-count">0</span>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="services-hero">
+<h1>Our Services</h1>
+<p>
+We provide innovative digital solutions designed to improve business performance,
+enhance customer experience, and deliver measurable results. Our services focus
+on quality, reliability, and long-term growth.
+</p>
+</section>
+
+<div class="container">
+
+<!-- SERVICES -->
+<div class="section">
+<h2>What We Provide</h2>
+<p>We offer professional services designed to help businesses grow and succeed in the digital world.</p>
+
+<div class="grid">
+
+<div class="card">
+<i class="fas fa-laptop-code"></i>
+<h3>Web Development</h3>
+<p>Modern, responsive, and high-performance websites built using latest technologies for business growth.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-mobile-alt"></i>
+<h3>App Development</h3>
+<p>Custom mobile applications designed for seamless performance and user-friendly experience.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-shopping-cart"></i>
+<h3>E-Commerce Solutions</h3>
+<p>Complete online store development with secure payments and advanced shopping features.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-search"></i>
+<h3>SEO Optimization</h3>
+<p>Improve search rankings and drive organic traffic through proven SEO strategies.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-chart-line"></i>
+<h3>Digital Marketing</h3>
+<p>Grow your brand with data-driven marketing strategies and targeted campaigns.</p>
+</div>
+
+<div class="card">
+<i class="fas fa-headset"></i>
+<h3>Technical Support</h3>
+<p>Reliable maintenance and support services to ensure smooth system performance.</p>
+</div>
+
+</div>
+</div>
+
+<!-- PROCESS -->
+<div class="section">
+<h2>Our Working Process</h2>
+<p>We follow a structured process to deliver high-quality and reliable solutions.</p>
+
+<div class="process">
+<div class="step"><span>1</span><h3>Consultation</h3><p>Understanding your business requirements and goals.</p></div>
+<div class="step"><span>2</span><h3>Planning</h3><p>Creating strategy and designing solution architecture.</p></div>
+<div class="step"><span>3</span><h3>Development</h3><p>Building and testing high-quality solutions.</p></div>
+<div class="step"><span>4</span><h3>Delivery</h3><p>Deploying product with continuous support.</p></div>
+</div>
+</div>
+
+<!-- PRICING -->
+<div class="section">
+<h2>Service Plans</h2>
+<p>Choose a plan that fits your business needs.</p>
+
+<div class="pricing">
+<div class="price-card">
+<h3>Basic</h3>
+<div class="price">₹9,999</div>
+<ul><li>Basic Website</li><li>Email Support</li><li>1 Month Maintenance</li></ul>
+<button class="price-btn">Choose Plan</button>
+</div>
+
+<div class="price-card">
+<h3>Standard</h3>
+<div class="price">₹24,999</div>
+<ul><li>Advanced Website</li><li>SEO Optimization</li><li>3 Months Support</li></ul>
+<button class="price-btn">Choose Plan</button>
+</div>
+
+<div class="price-card">
+<h3>Premium</h3>
+<div class="price">₹49,999</div>
+<ul><li>Full Custom Solution</li><li>Marketing Integration</li><li>1 Year Support</li></ul>
+<button class="price-btn">Choose Plan</button>
+</div>
+</div>
+</div>
+
+</div>
+
+<!-- CTA -->
+<section class="cta">
+<h2>Ready to Grow Your Business?</h2>
+<p>
+Contact us today to discuss your project and discover how our services
+can help you achieve your business goals.
+</p>
+<button>Contact Us</button>
+</section>
+
+<!-- FOOTER (UNCHANGED) -->
+<footer class="footer">
+<div class="footer-top">Back to top</div>
+
+<div class="footer-content">
+<div class="footer-section">
+<h3>Get to Know Us</h3>
+<a href="about.html">About Us</a>
+<a href="careers.html">Careers</a>
+<a href="services.html">Services</a>
+</div>
+
+<div class="footer-section">
+<h3>Connect</h3>
+<a href="#">Facebook</a>
+<a href="https://www.instagram.com/mokshhsodhi?igsh=eXVudHJuaDZ3eTRi">Instagram</a>
+<a href="#">Twitter</a>
+</div>
+
+<div class="footer-section">
+<h3>Help</h3>
+<a href="#">Your Account</a>
+<a href="#">Returns</a>
+<a href="#">Support</a>
+</div>
+</div>
+
+<div class="footer-bottom">
+© 2026 Your Website Name
+</div>
+</footer>
+
+</body>
+</html>

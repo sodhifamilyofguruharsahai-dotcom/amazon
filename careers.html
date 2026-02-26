@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Careers</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#f3f3f3;
+scroll-behavior:smooth;
+}
+
+/* NAVBAR */
+nav{
+background:#131921;
+color:white;
+display:flex;
+align-items:center;
+gap:20px;
+padding:12px 25px;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo img{
+height:40px;
+width:40px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.location{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.location-text small{
+display:block;
+color:#ccc;
+font-size:12px;
+}
+
+/* SEARCH */
+.search-bar{
+flex:1;
+display:flex;
+height:40px;
+border-radius:5px;
+overflow:hidden;
+}
+
+.search-bar select{
+border:none;
+padding:5px;
+background:#e6e6e6;
+}
+
+.search-bar input{
+flex:1;
+border:none;
+padding:10px;
+outline:none;
+}
+
+.search-bar button{
+border:none;
+padding:0 15px;
+background:#febd69;
+cursor:pointer;
+}
+
+.nav-right{
+display:flex;
+gap:25px;
+align-items:center;
+}
+
+.cart-box{
+display:flex;
+align-items:center;
+gap:8px;
+cursor:pointer;
+}
+
+#cart-count{
+background:red;
+padding:3px 8px;
+border-radius:50%;
+font-size:12px;
+}
+
+/* HERO */
+.career-hero{
+background:linear-gradient(90deg,#131921,#232f3e);
+color:white;
+text-align:center;
+padding:120px 20px;
+}
+
+.career-hero h1{
+font-size:52px;
+margin-bottom:15px;
+}
+
+.career-hero p{
+max-width:750px;
+margin:auto;
+font-size:18px;
+line-height:1.8;
+opacity:0.9;
+}
+
+/* CONTAINER */
+.container{
+width:85%;
+max-width:1200px;
+margin:auto;
+padding:90px 0;
+}
+
+.section{
+margin-bottom:100px;
+}
+
+.section h2{
+font-size:38px;
+color:#232f3e;
+margin-bottom:20px;
+text-align:center;
+}
+
+.section p{
+text-align:center;
+color:#555;
+max-width:800px;
+margin:auto;
+line-height:1.8;
+}
+
+/* GRID */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:30px;
+margin-top:40px;
+}
+
+.card{
+background:white;
+padding:45px 30px;
+border-radius:12px;
+border:1px solid #ddd;
+transition:.3s;
+text-align:center;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 15px 30px rgba(0,0,0,0.15);
+}
+
+.card i{
+font-size:42px;
+color:#febd69;
+margin-bottom:15px;
+}
+
+/* JOB CARD */
+.job-card{
+background:white;
+padding:35px;
+border-radius:12px;
+border:1px solid #ddd;
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:20px;
+flex-wrap:wrap;
+transition:.3s;
+}
+
+.job-card:hover{
+box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.apply-btn{
+background:#febd69;
+border:none;
+padding:13px 28px;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.apply-btn:hover{
+background:#f3a847;
+}
+
+/* PROCESS */
+.process{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+.step{
+background:white;
+padding:35px;
+border-radius:12px;
+text-align:center;
+border:1px solid #ddd;
+}
+
+.step span{
+background:#131921;
+color:white;
+padding:12px 16px;
+border-radius:50%;
+display:inline-block;
+margin-bottom:15px;
+}
+
+/* FORM */
+.form-box{
+background:white;
+padding:50px;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+max-width:700px;
+margin:40px auto;
+}
+
+.form-box input,
+.form-box textarea{
+width:100%;
+padding:15px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:6px;
+transition:.2s;
+}
+
+.form-box input:focus,
+.form-box textarea:focus{
+border-color:#febd69;
+outline:none;
+}
+
+.form-box button{
+width:100%;
+padding:16px;
+border:none;
+background:#131921;
+color:white;
+font-size:16px;
+border-radius:6px;
+cursor:pointer;
+}
+
+.form-box button:hover{
+background:#232f3e;
+}
+
+/* FOOTER */
+.footer{
+background:#131921;
+color:white;
+}
+
+.footer-top{
+background:#232f3e;
+text-align:center;
+padding:15px;
+cursor:pointer;
+}
+
+.footer-content{
+display:flex;
+justify-content:space-around;
+padding:40px 20px;
+flex-wrap:wrap;
+}
+
+.footer-section{
+min-width:200px;
+}
+
+.footer-section a{
+display:block;
+color:#ddd;
+text-decoration:none;
+margin:8px 0;
+}
+
+.footer-bottom{
+background:black;
+text-align:center;
+padding:20px;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+<div class="logo">
+<img src="logo.jpg">
+</div>
+
+<div class="location">
+<i class="fas fa-map-marker-alt"></i>
+<div class="location-text">
+<small>Deliver to</small>
+India
+</div>
+</div>
+
+<div class="search-bar">
+<select>
+<option>All</option>
+<option>Books</option>
+<option>Electronics</option>
+<option>Clothes</option>
+</select>
+<input type="text" placeholder="Search here...">
+<button><i class="fas fa-search"></i></button>
+</div>
+
+<div class="nav-right">
+<div><small>Hello, Sign in</small><br>Account</div>
+<div><small>Returns</small><br>Orders</div>
+<div class="cart-box">
+<i class="fas fa-shopping-cart"></i>
+Cart <span id="cart-count">0</span>
+</div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="career-hero">
+<h1>Build Your Career With Us</h1>
+<p>
+Join our team and help shape the future of digital commerce.
+Discover opportunities that help you learn, grow, and succeed.
+</p>
+</section>
+
+<div class="container">
+
+<!-- WHY JOIN -->
+<div class="section">
+<h2>Why Join Our Team</h2>
+
+<div class="grid">
+<div class="card"><i class="fas fa-chart-line"></i><h3>Career Growth</h3></div>
+<div class="card"><i class="fas fa-users"></i><h3>Collaborative Culture</h3></div>
+<div class="card"><i class="fas fa-lightbulb"></i><h3>Innovation</h3></div>
+<div class="card"><i class="fas fa-heart"></i><h3>Employee Benefits</h3></div>
+</div>
+</div>
+
+<!-- JOBS -->
+<div class="section">
+<h2>Current Job Openings</h2>
+
+<div class="job-card">
+<div><h3>Frontend Developer</h3><small>Full Time • Remote</small></div>
+<button class="apply-btn">Apply Now</button>
+</div>
+
+<div class="job-card">
+<div><h3>Backend Developer</h3><small>Full Time • On Site</small></div>
+<button class="apply-btn">Apply Now</button>
+</div>
+</div>
+
+<!-- APPLY FORM -->
+<div class="section">
+<h2>Apply Now</h2>
+
+<div class="form-box">
+<form id="careerForm">
+<input type="text" id="name" placeholder="Full Name">
+<input type="email" id="email" placeholder="Email Address">
+<input type="text" id="position" placeholder="Position Applying For">
+<textarea rows="5" id="about" placeholder="Tell us about yourself"></textarea>
+<button type="submit">Submit Application</button>
+</form>
+</div>
+</div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+<div class="footer-top">Back to top</div>
+
+<div class="footer-content">
+<div class="footer-section">
+<h3>Get to Know Us</h3>
+<a href="about.html">About Us</a>
+<a href="careers.html">Careers</a>
+<a href="services.html">Services</a>
+</div>
+
+<div class="footer-section">
+<h3>Connect</h3>
+<a href="#">Facebook</a>
+<a href="https://www.instagram.com/mokshhsodhi?igsh=eXVudHJuaDZ3eTRi">Instagram</a>
+<a href="#">Twitter</a>
+</div>
+
+<div class="footer-section">
+<h3>Help</h3>
+<a href="#">Your Account</a>
+<a href="#">Returns</a>
+<a href="#">Support</a>
+</div>
+</div>
+
+<div class="footer-bottom">
+© 2026 Your Website Name
+</div>
+
+</footer>
+
+<!-- FORM BACKEND SYSTEM (JS) -->
+<script>
+
+document.getElementById("careerForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let name=document.getElementById("name").value.trim();
+let email=document.getElementById("email").value.trim();
+let position=document.getElementById("position").value.trim();
+let about=document.getElementById("about").value.trim();
+
+/* VALIDATION */
+if(name===""||email===""||position===""||about===""){
+alert("⚠️ Please fill all fields");
+return;
+}
+
+/* EMAIL VALIDATION */
+let emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+if(!email.match(emailPattern)){
+alert("⚠️ Enter valid email");
+return;
+}
+
+/* DATA OBJECT */
+let formData={
+name:name,
+email:email,
+position:position,
+about:about,
+date:new Date().toLocaleString()
+};
+
+/* BACKEND LIKE OUTPUT */
+console.log("New Job Application Received:");
+console.table(formData);
+
+alert("✅ Application submitted successfully!");
+
+/* RESET FORM */
+this.reset();
+
+});
+
+</script>
+
+</body>
+</html>
